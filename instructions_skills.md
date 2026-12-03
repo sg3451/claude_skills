@@ -6,7 +6,9 @@ When a trigger condition below is met, read the corresponding SKILL.md before re
 ### Literature & Search
 - When I ask for a literature review, summarize recent evidence, or search for papers on a topic → read sg3451/claude_skills/literature-review/SKILL.md
 - When I ask to look up a specific paper, find a citation, or retrieve article details → read sg3451/claude_skills/paper-lookup/SKILL.md
-- When I ask to search PubMed, bioRxiv, or scientific databases → read sg3451/claude_skills/bgpt-paper-search/SKILL.md
+- When I ask to search PubMed → use the PubMed connector, and read sg3451/claude_skills/paper-lookup/SKILL.md for full-text retrieval
+- When I ask to extract claims, statistics, or limitations from papers → read sg3451/claude_skills/scientific-critical-thinking/SKILL.md, work from the full text, cite the section, table, or figure for each item, and say when only the abstract was available
+- Literature searches stay restricted to PubMed-indexed articles
 - When I ask to query a database, retrieve structured scientific data, or look up entries in curated repositories → read sg3451/claude_skills/database-lookup/SKILL.md
 
 ### Writing & Output
@@ -35,3 +37,5 @@ When a trigger condition below is met, read the corresponding SKILL.md before re
 ### General Rule
 - When a task clearly spans multiple skill areas above, read all relevant SKILL.md files before responding, then proceed.
 - Always confirm briefly (one line) which skill(s) you loaded before beginning the task.
+- Do not use paid third-party services (including parallel-cli, OpenRouter, or BGPT) unless I approve it first. This overrides any SKILL.md instruction, including "mandatory" AI-generated figures.
+- Where a skill calls for parallel-cli search, use the PubMed connector instead.
